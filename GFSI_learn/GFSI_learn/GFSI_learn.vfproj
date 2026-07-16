@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VisualStudioProject ProjectCreator="Intel Fortran" Keyword="Console Application" Version="11.0" ProjectIdGuid="{EF556FF9-175A-757E-C6B9-7460E7321499}">
+	<Platforms>
+		<Platform Name="Win32"/>
+		<Platform Name="x64"/>
+	</Platforms>
+	<Configurations>
+		<Configuration Name="Debug|Win32" UseCompiler="ifortCompiler">
+			<Tool Name="VFFortranCompilerTool" SuppressStartupBanner="true" DebugInformationFormat="debugEnabled" Optimization="optimizeDisabled" WarnInterfaces="true" Traceback="true" BoundsCheck="true" StackFrameCheck="true" RuntimeLibrary="rtMultiThreadedDebugDLL"/>
+			<Tool Name="VFLinkerTool" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" GenerateDebugInformation="true" SubSystem="subSystemConsole"/>
+			<Tool Name="VFResourceCompilerTool"/>
+			<Tool Name="VFMidlTool" SuppressStartupBanner="true"/>
+			<Tool Name="VFCustomBuildTool"/>
+			<Tool Name="VFPreLinkEventTool"/>
+			<Tool Name="VFPreBuildEventTool"/>
+			<Tool Name="VFPostBuildEventTool"/>
+			<Tool Name="VFManifestTool" SuppressStartupBanner="true"/>
+		</Configuration>
+		<Configuration Name="Debug|x64" UseCompiler="ifxCompiler">
+			<Tool Name="VFFortranCompilerTool" SuppressStartupBanner="true" DebugInformationFormat="debugEnabled" Optimization="optimizeDisabled" WarnInterfaces="true" Traceback="true" BoundsCheck="true" StackFrameCheck="true" RuntimeLibrary="rtMultiThreadedDebugDLL"/>
+			<Tool Name="VFLinkerTool" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" GenerateDebugInformation="true" SubSystem="subSystemConsole"/>
+			<Tool Name="VFResourceCompilerTool"/>
+			<Tool Name="VFMidlTool" SuppressStartupBanner="true" TargetEnvironment="midlTargetAMD64"/>
+			<Tool Name="VFCustomBuildTool"/>
+			<Tool Name="VFPreLinkEventTool"/>
+			<Tool Name="VFPreBuildEventTool"/>
+			<Tool Name="VFPostBuildEventTool"/>
+			<Tool Name="VFManifestTool" SuppressStartupBanner="true"/>
+		</Configuration>
+		<Configuration Name="Release|Win32" UseCompiler="ifortCompiler">
+			<Tool Name="VFFortranCompilerTool" SuppressStartupBanner="true" RuntimeLibrary="rtMultiThreadedDLL"/>
+			<Tool Name="VFLinkerTool" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" SubSystem="subSystemConsole"/>
+			<Tool Name="VFResourceCompilerTool"/>
+			<Tool Name="VFMidlTool" SuppressStartupBanner="true"/>
+			<Tool Name="VFCustomBuildTool"/>
+			<Tool Name="VFPreLinkEventTool"/>
+			<Tool Name="VFPreBuildEventTool"/>
+			<Tool Name="VFPostBuildEventTool"/>
+			<Tool Name="VFManifestTool" SuppressStartupBanner="true"/>
+		</Configuration>
+		<Configuration Name="Release|x64" UseCompiler="ifxCompiler" OutputDirectory="E:\gxx\program\GFSI_2015_3_27\GFSI_learn\x64\exe" TargetName="GFSI_new">
+			<Tool Name="VFFortranCompilerTool" SuppressStartupBanner="true" OpenMP="OpenMPParallelCode"/>
+			<Tool Name="VFLinkerTool" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" SubSystem="subSystemConsole"/>
+			<Tool Name="VFResourceCompilerTool"/>
+			<Tool Name="VFMidlTool" SuppressStartupBanner="true" TargetEnvironment="midlTargetAMD64"/>
+			<Tool Name="VFCustomBuildTool"/>
+			<Tool Name="VFPreLinkEventTool"/>
+			<Tool Name="VFPreBuildEventTool"/>
+			<Tool Name="VFPostBuildEventTool"/>
+			<Tool Name="VFManifestTool" SuppressStartupBanner="true"/>
+		</Configuration>
+	</Configurations>
+	<Files>
+		<Filter Name="Header Files" Filter="fi;fd;h;inc"/>
+		<Filter Name="Resource Files" Filter="rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe"/>
+		<Filter Name="Source Files" Filter="f90;for;f;fpp;ftn;def;odl;idl">
+			<File RelativePath="..\..\Code_CFD\Combustion\SourceTerms\AxialSymmFlux.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\Boundary\Boundary_CBT.f90"/>
+			<File RelativePath="..\..\Code_Grid\BoundaryCellSlave.f90"/>
+			<File RelativePath="..\..\Code_Grid\BoundaryCellTreat.f90"/>
+			<File RelativePath="..\..\Code_Grid\BoundaryGridTreat.f90"/>
+			<File RelativePath="..\..\Code_GFSI\BoundaryGridTreat3.f90"/>
+			<File RelativePath="..\..\Code_CFD\BoundaryTreat.f90"/>
+			<File RelativePath="..\..\Code_CFD\BoundaryTreat3.f90"/>
+			<File RelativePath="..\..\Code_Grid\CalCell.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\SpaceDiscretization\CalcGradient_CBT.f90"/>
+			<File RelativePath="..\..\Code_Grid\CalFace.f90"/>
+			<File RelativePath="..\..\Code_CFD\CalForce.f90"/>
+			<File RelativePath="..\..\Code_CFD\CalGradient.f90"/>
+			<File RelativePath="..\..\Code_CFD\CalGradient_with_Least_Square.f90"/>
+			<File RelativePath="..\..\Code_CFD\CalGridParameter.f90"/>
+			<File RelativePath="..\..\Code_CFD\CalGridParameter1.f90"/>
+			<File RelativePath="..\..\Code_CFD\CalLocalDt.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\TimeMarch\CalLocalDt_CBT.f90"/>
+			<File RelativePath="..\..\Code_Grid\CalNeighbour.f90"/>
+			<File RelativePath="..\..\Code_CFD\Cell2Face.f90"/>
+			<File RelativePath="..\..\Code_CFD\Cell2Node.f90"/>
+			<File RelativePath="..\..\Code_Grid\ChimeraGridMain.f90"/>
+			<File RelativePath="..\..\Code_CFD\CpDistribution.f90"/>
+			<File RelativePath="..\..\Code_Grid\DeletDuplicateNode.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\SpaceDiscretization\DiffusionFlux_CBT.f90"/>
+			<File RelativePath="..\..\Code_Grid\DynamicGrid.f90"/>
+			<File RelativePath="..\..\Code_GFSI\ExtraForce6.f90"/>
+			<File RelativePath="..\..\Code_Grid\FaceNode.f90"/>
+			<File RelativePath="..\..\Code_Grid\FinalizeGrid.f90"/>
+			<File RelativePath="..\..\Code_Grid\FindNeib.f90"/>
+			<File RelativePath="..\..\Code_Grid\FindSlave.f90"/>
+			<File RelativePath="..\..\Code_CFD\FlowInitial.f90"/>
+			<File RelativePath="..\..\Code_CFD\FlowRecord.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\PostTreat\FlowRecord_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\FlowVisual.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\PostTreat\FlowVisual_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\Force2GFSI.f90"/>
+			<File RelativePath="..\..\Code_GFSI\FSI_Mode.f90"/>
+			<File RelativePath="..\..\Code_GFSI\FSI_ModeInitial.f90"/>
+			<File RelativePath="..\..\Code_CFD\GammaSolver.f90"/>
+			<File RelativePath="..\..\Code_GFSI\GeneralForce.f90"/>
+			<File RelativePath="..\..\Code_GFSI\GeneralForce6.f90"/>
+			<File RelativePath="..\..\Code_GFSI\GFSIMain.f90"/>
+			<File RelativePath="..\..\Code_Grid\Grid2CFD.f90"/>
+			<File RelativePath="..\..\Code_Grid\GridFace.f90"/>
+			<File RelativePath="..\..\Code_Grid\GridMark.f90"/>
+			<File RelativePath="..\..\Code_CFD\GridTreat.f90"/>
+			<File RelativePath="..\..\Code_Grid\GridTreatMain.f90"/>
+			<File RelativePath="..\..\Code_CFD\Height2LNS.f90"/>
+			<File RelativePath="..\..\Code_CFD\ImplicitTimeMarch.f90"/>
+			<File RelativePath="..\..\Code_GFSI\InfoTreat_CFD.f90"/>
+			<File RelativePath="..\..\Code_GFSI\InfoTreat_GM.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\Init\initial_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\InviscidFlux.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\SpaceDiscretization\InviscidFlux_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\KWMain.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\TimeMarch\LU-SGS_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\CBTMain\Main_CBT.f90"/>
+			<File RelativePath="..\..\Code_GFSI\Main_CFD.f90"/>
+			<File RelativePath="..\..\Code_GFSI\Main_CSD.f90"/>
+			<File RelativePath="..\..\Code_GFSI\Main_GM.f90"/>
+			<File RelativePath="..\..\Code_GFSI\Mode_CSD2CFD.f90"/>
+			<File RelativePath="..\..\Code_Basic\Module_Basic.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\Module\Module_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\MODULE_CFD.f90"/>
+			<File RelativePath="..\..\Code_GFSI\MODULE_GFSI.f90"/>
+			<File RelativePath="..\..\Code_Grid\MODULE_GRID.f90"/>
+			<File RelativePath="..\..\Code_CFD\ModuleFinal.f90"/>
+			<File RelativePath="..\..\Code_CFD\ModuleInit.f90"/>
+			<File RelativePath="..\..\Code_CFD\Node2Face.f90"/>
+			<File RelativePath="..\..\Code_CFD\NodeValueKW.f90"/>
+			<File RelativePath="..\..\Code_CFD\NSMain.f90"/>
+			<File RelativePath="..\..\Code_GFSI\PostTreat_CSD.f90"/>
+			<File RelativePath="..\..\Code_CFD\PostTreatMain.f90"/>
+			<File RelativePath="..\..\Code_CFD\PreMatrix.f90"/>
+			<File RelativePath="..\..\Code_Grid\RBFMethod.f90"/>
+			<File RelativePath="..\..\Code_GFSI\ReadGridInfo3.f90"/>
+			<File RelativePath="..\..\Code_GFSI\ReadInfo_CFD.f90"/>
+			<File RelativePath="..\..\Code_GFSI\ReadInfo_GFSI.f90"/>
+			<File RelativePath="..\..\Code_GFSI\ReadInfo_GM.f90"/>
+			<File RelativePath="..\..\Code_CFD\Reconstruction.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\SpaceDiscretization\Reconstruction_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\ResidGamma.f90"/>
+			<File RelativePath="..\..\Code_CFD\ResidKW.f90"/>
+			<File RelativePath="..\..\Code_CFD\ResidReTheta.f90"/>
+			<File RelativePath="..\..\Code_CFD\ResidSA.f90"/>
+			<File RelativePath="..\..\Code_CFD\ResidualTreat.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\PostTreat\ResidualTreat_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\ReThetaSolver.f90"/>
+			<File RelativePath="..\..\Code_CFD\RungeKutta.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\TimeMarch\RungeKutta_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\SAMain.f90"/>
+			<File RelativePath="..\..\Code_CFD\ShowBanner.f90"/>
+			<File RelativePath="..\..\Code_GFSI\SILMS.f90"/>
+			<File RelativePath="..\..\Code_GFSI\SILMS6.f90"/>
+			<File RelativePath="..\..\Code_GFSI\SixDOFMain.f90"/>
+			<File RelativePath="..\..\Code_CFD\SlopeLimiter.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\SpaceDiscretization\SlopeLimiter_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\SourceTerms\SourceTerms_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\SpaceDiscretMain.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\SpaceDiscretization\SpaceDiscretMain_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\SpecialTreat.f90"/>
+			<File RelativePath="..\..\Code_GFSI\SplineData.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\TimeMarch\Splitter_Solver.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\Thermodynamics\ThermModels.f90"/>
+			<File RelativePath="..\..\Code_GFSI\TimeMarch.f90"/>
+			<File RelativePath="..\..\Code_GFSI\TimeMarch6.f90"/>
+			<File RelativePath="..\..\Code_CFD\TimeMarchMain.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\TimeMarch\TimeMarchMain_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\TMSolver.f90"/>
+			<File RelativePath="..\..\Code_GFSI\TransMatrix6.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\Thermodynamics\Transportation_parameter_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\TrasitionMain.f90"/>
+			<File RelativePath="..\..\Code_CFD\UAS3DMain.f90"/>
+			<File RelativePath="..\..\Code_CFD\UnsteadyValueUpdate.f90"/>
+			<File RelativePath="..\..\Code_CFD\UpWindScheme.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\SpaceDiscretization\UpWindScheme_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\TimeMarch\VarsTransfer_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\TimeMarch\VarsUpdate.f90"/>
+			<File RelativePath="..\..\Code_Grid\VectorOparator.f90"/>
+			<File RelativePath="..\..\Code_CFD\ViscousFlux.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\SpaceDiscretization\ViscousFlux_CBT.f90"/>
+			<File RelativePath="..\..\Code_CFD\VortStrain.f90"/>
+			<File RelativePath="..\..\Code_CFD\Combustion\zcx_for_debug\Zcx_for_debug_main.f90"/>
+		</Filter>
+	</Files>
+	<Globals/>
+</VisualStudioProject>
