@@ -1,0 +1,43 @@
+    subroutine Finalize_Grid
+    use MODULE_GRID
+    implicit none
+    
+    if(allocated(JDZS_BJ)) deallocate(JDZS_BJ)
+    if(allocated(WGZS_BJ)) deallocate(WGZS_BJ)
+    if(allocated(WGSYJDXH_BJ)) deallocate(WGSYJDXH_BJ)
+    if(allocated(WGSYJD_BJ)) deallocate(WGSYJD_BJ)
+    if(allocated(WGSYLJ_BJ)) deallocate(WGSYLJ_BJ)
+    if(allocated(WG_BJDYWG)) deallocate(WG_BJDYWG)
+    if(allocated(JD_BJDYJD)) deallocate(JD_BJDYJD)
+    if(allocated(ZBJD_BJ)) deallocate(ZBJD_BJ)
+    if(allocated(JDZS)) deallocate(JDZS)
+    if(allocated(WGZS)) deallocate(WGZS)
+    if(allocated(WGSYMXH)) deallocate(WGSYMXH)
+    if(allocated(WGSYM)) deallocate(WGSYM)
+    if(allocated(WGSYLJ)) deallocate(WGSYLJ)
+    if(allocated(WGSYJDXH)) deallocate(WGSYJDXH)
+    if(allocated(WGSYJD)) deallocate(WGSYJD)
+    if(allocated(NIN)) deallocate(NIN)
+    if(allocated(JDLJWGXH)) deallocate(JDLJWGXH)
+    if(allocated(JDLJWG)) deallocate(JDLJWG)
+    if(allocated(JDLJJDXH)) deallocate(JDLJJDXH)
+    if(allocated(JDLJJD)) deallocate(JDLJJD)
+    if(allocated(JDSX)) deallocate(JDSX)
+    if(allocated(MZS)) deallocate(MZS)
+    if(allocated(MLJWG)) deallocate(MLJWG)
+    if(allocated(MSYJDXH)) deallocate(MSYJDXH)
+    if(allocated(MSYJD)) deallocate(MSYJD)
+    if(allocated(MSYB)) deallocate(MSYB)
+    if(allocated(ZB_JD)) deallocate(ZB_JD)
+    if(allocated(WGSX_BJ)) deallocate(WGSX_BJ)
+    if(allocated(WGSX_TI)) deallocate(WGSX_TI)
+    if(allocated(SFKY_WG)) deallocate(SFKY_WG)
+    if(allocated(SFKY_M)) deallocate(SFKY_M)
+    if(allocated(DWMZXJL)) deallocate(DWMZXJL)
+    if(allocated(WGTJ)) deallocate(WGTJ)
+    if(allocated(ZMWG)) deallocate(ZMWG)
+    if(allocated(ZXJLDYWG)) deallocate(ZXJLDYWG)
+    if(allocated(BJZS_QT)) deallocate(BJZS_QT)
+    
+    !if(allocated(ZB_JD0)) deallocate(ZB_JD0) !初始网格始终保留
+    end
