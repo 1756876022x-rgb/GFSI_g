@@ -145,7 +145,7 @@
     read(1,*) FYFCGS
     
     allocate(ZFZL(ZFGS))
-    allocate(MERZL(ZFGS),QTCS(ZFGS),LLZFZLFS(ZFGS),ARRXS(3,FYFCGS,2),HXDLXS(ZFGS,FYFCGS,2),SFSTPZ(FYFCGS),ZFPZXS(ZFGS))
+    allocate(MERZL(ZFGS),QTCS(ZFGS),LLZFZLFS(ZFGS),ARRXS(3,FYFCGS,2),HXDLXS(ZFGS,FYFCGS,2),SFSTPZ(FYFCGS),ZFPZXS(ZFGS,2))
     !用于计算粘性系数的量
     allocate(ZFLennard(ZFGS))
     allocate(ZFPZZJ(ZFGS))
@@ -157,7 +157,9 @@
     read(1,*)   ! 组分质量分数 (将来需要修改SOS，这儿应该属于边界条件)
     read(1,*) (LLZFZLFS(i), i = 1,ZFGS)  
     read(1,*)   ! 组分碰撞系数 (将来需要修改SOS，这儿应该属于边界条件)
-    read(1,*) (ZFPZXS(i), i = 1,ZFGS)  
+    do k = 1,2
+        read(1,*) (ZFPZXS(i,k), i = 1,ZFGS)  
+    enddo
     read(1,*)   !组分Lennard数，用于计算粘性系数
     read(1,*) (ZFLennard(i), i = 1,ZFGS)  
     read(1,*)   !组分碰撞直径，用于计算粘性系数

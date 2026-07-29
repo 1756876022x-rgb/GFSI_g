@@ -6,7 +6,7 @@
     use Module_CBT
     use Module_Cmp
     implicit none
-    integer i,j,m
+    integer i,j,m,pz_type
     real*8 Rf(FYFCGS),Rb(FYFCGS),Kf(FYFCGS),Kb(FYFCGS),flux(ZFGS)
     real*8 RhoR,Rho_aster,Tmp_T,T_aster,tmp,tmp_PZ
 
@@ -42,11 +42,14 @@
         end do
 
         ! 考虑三体碰撞
-        tmp_PZ   = 0.d0
-        if(SFSTPZ(j)>0.D0) then
+        pz_type = nint(SFSTPZ(j))
+
+        if(pz_type > 0) then
+            tmp_PZ = 0.d0
             do i = 1,ZFGS
-                tmp_PZ = tmp_PZ + ZFPZXS(i)*1E-3*CKMD*ZFBL(i,m)/MERZL(i)
+                tmp_PZ = tmp_PZ + ZFPZXS(i,pz_type)*1E-3*CKMD*ZFBL(i,m)/MERZL(i)
             enddo
+            
             Rf(j) = tmp_PZ*Rf(j)
             Rb(j) = tmp_PZ*Rb(j)
         endif  
@@ -83,7 +86,7 @@
     real*8 RhoR,Rho_aster,Tmp_T,T_aster,tmp_dlxs,tmp,tmp1,tmp2,tmp_PZ
     real*8 Kf(FYFCGS),Kb(FYFCGS)
     real*8 ChemJcb(ZFGS),Jacob(ZFGS,ZFGS),Rf1(FYFCGS),Rf2(FYFCGS),Rf1df(ZFGS,FYFCGS),Rf2df(ZFGS,FYFCGS),Rb1(FYFCGS),Rb2(FYFCGS),Rb1df(ZFGS,FYFCGS),Rb2df(ZFGS,FYFCGS)
-    integer i,j,k,t,m
+    integer i,j,k,t,m,pz_type
 
     !! debug 
     !ChemJcb(1:ZFGS) = 0.d0
@@ -126,22 +129,25 @@
         end do
     end do
 
-    !! 考虑三体碰撞
-    !do j = 1,FYFCGS
-    !    tmp_PZ = 0.d0
-    !    Rf2(j) = 0.d0
-    !    Rb2(j) = 0.d0
-    !    if(SFSTPZ(j)>0.D0) then
-    !        do i = 1,ZFGS
-    !            tmp_PZ = tmp_PZ + ZFPZXS(i)*1E-3*CKMD*ZFBL(i,m)/MERZL(i)
-    !        enddo
-    !        Rf2(j) = tmp_PZ
-    !        Rb2(j) = tmp_PZ
-    !    endif 
-    !end do
-
+    ! 考虑三体碰撞
     Rf2(:) = 1.d0
     Rb2(:) = 1.d0
+
+    do k = 1,FYFCGS
+        pz_type = nint(SFSTPZ(k))
+
+        if(pz_type > 0) then
+            tmp_PZ = 0.d0
+            do i = 1,ZFGS
+                tmp_PZ = tmp_PZ + ZFPZXS(i,pz_type)*1E-3*CKMD*ZFBL(i,m)/MERZL(i)
+            enddo
+            Rf2(k) = tmp_PZ
+            Rb2(k) = tmp_PZ
+        endif 
+    end do
+
+    !Rf2(:) = 1.d0
+    !Rb2(:) = 1.d0
 
     ! 计算导数
     do j = 1,FYFCGS
@@ -159,36 +165,38 @@
         end do
     end do
 
-    !! 三体碰撞雅可比矩阵导数
-    !do j = 1,FYFCGS
-    !    Rf2df(:,j) = 0.d0
-    !    Rb2df(:,j) = 0.d0
-    !    if(SFSTPZ(j)>0.d0) then 
-    !        do i = 1,ZFGS
-    !            Rf2df(i,j) = ZFPZXS(i)*1E-3*CKMD/MERZL(i)
-    !            Rb2df(i,j) = Rf2df(i,j)
-    !        enddo
-    !    endif
-    !end do
-
+    ! 三体碰撞雅可比矩阵导数
     Rf2df(:,:) = 0.d0
     Rb2df(:,:) = 0.d0
+    do k = 1,FYFCGS
+        pz_type = nint(SFSTPZ(k))
+
+        if(pz_type>0) then 
+            do i = 1,ZFGS
+                Rf2df(i,k) = ZFPZXS(i,pz_type)*1E-3*CKMD/MERZL(i)
+                Rb2df(i,k) = Rf2df(i,k)
+            enddo
+        endif
+    end do
+
+    !Rf2df(:,:) = 0.d0
+    !Rb2df(:,:) = 0.d0
 
     ! 做雅可比矩阵
     Jacob(1:ZFGS,1:ZFGS) = 0.D0
-    do j = 1,ZFGS
-        do i = 1,ZFGS
+    do j = 1,ZFGS            ! 源项方程 j
+        do i = 1,ZFGS        ! 求导变量 i
             do k = 1,FYFCGS
 
-                tmp_dlxs = dble(HXDLXS(i,k,2) - HXDLXS(i,k,1))
+                tmp_dlxs = dble(HXDLXS(j,k,2) - HXDLXS(j,k,1))
                 if(abs(tmp_dlxs)>0.d0) then 
-                    tmp1 = Rf1df(i,k)*Rf2(k) + Rf1(k)*Rf2df(i,k)
-                    tmp2 = Rb1df(i,k)*Rb2(k) + Rb2(k)*Rb2df(i,k)
+                    tmp1 = Kf(k)*(Rf1df(i,k)*Rf2(k) + Rf1(k)*Rf2df(i,k))
+                    tmp2 = Kb(k)*(Rb1df(i,k)*Rb2(k) + Rb1(k)*Rb2df(i,k))
                     Jacob(i,j) = Jacob(i,j) + tmp_dlxs*(tmp1-tmp2)
                 endif
-
             enddo
-        enddo
+        enddo      
+    
         tmp = ChemJcb_Beta*MERZL(j)*dble(1000)*CKCD/(CKYS*CKMD)*WGTJ(m) 
         Jacob(:,j) = Jacob(:,j)*tmp
     enddo

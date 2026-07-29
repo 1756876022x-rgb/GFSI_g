@@ -12,9 +12,9 @@ subroutine ResidualTreat_CBT()
 
     !输出时间步数，定常计算只输出内迭代步数
     if(SSJBS == 0) then
-        write(*,"(/5X,' ****** The pseudo timestep number:',I5)") XSJBS
+        write(*,"(/5X,' ****** The pseudo timestep number:',I12)") XSJBS
     else
-        write(*,"(/5X,' ****** The pseudo timestep number:',I6,' of real:',I6)") XSJBS,SSJBS
+        write(*,"(/5X,' ****** The pseudo timestep number:',I12,' of real:',I12)") XSJBS,SSJBS
     endif
 
     !启用精度渐增则输出当前精度

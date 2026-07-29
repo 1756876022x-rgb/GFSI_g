@@ -143,7 +143,7 @@
     use Module_CBT
     implicit none
     real*8 Kf(FYFCGS),Kb(FYFCGS),Rf(FYFCGS),Rb(FYFCGS),tmp,tmp2,tmp_PZ,T,ZFMD(ZFGS),Q(ZFGS),L(ZFGS)
-    integer i,j
+    integer i,j,pz_type
 
     do j = 1,FYFCGS
 
@@ -162,11 +162,14 @@
             endif
         end do 
         ! ¿¼ÂÇÈýÌåÅö×²
-        tmp_PZ = 0.D0
-        if(SFSTPZ(j)>0.D0) then
+        pz_type = nint(SFSTPZ(j))
+
+        if(pz_type>0) then
+            tmp_PZ = 0.D0
             do i = 1,ZFGS
-                tmp_PZ = tmp_PZ + ZFPZXS(i)*ZFMD(i)/MERZL(i)
+                tmp_PZ = tmp_PZ + ZFPZXS(i,pz_type)*ZFMD(i)/MERZL(i)
             enddo
+
             Rf(j) = tmp_PZ*Rf(j)
             Rb(j) = tmp_PZ*Rb(j)
         endif  

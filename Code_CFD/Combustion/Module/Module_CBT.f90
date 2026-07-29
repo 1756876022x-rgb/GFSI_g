@@ -15,7 +15,7 @@
     REAL*8, PARAMETER :: PSQTCS=8314                ! 普适气体常数 Kj/(mol*K)
 
     integer,allocatable, save :: ZFZL(:)            !组分种类，区分是原子分子（非0）还是带电离子（0）
-    REAL*8, ALLOCATABLE, SAVE :: ZFPZXS(:)           ! 组分的碰撞系数
+    REAL*8, ALLOCATABLE, SAVE :: ZFPZXS(:,:)        ! 组分的碰撞系数 (组分编号, 第三体类型) 0:无,1:M1,2:M2
     REAL*8, ALLOCATABLE, SAVE :: MERZL(:)           ! 组分摩尔质量 不带量纲
     REAL*8, ALLOCATABLE, SAVE :: QTCS(:)            ! 组分气体常数 不带量纲
     REAL*8, ALLOCATABLE, SAVE :: RLXXS(:,:,:)       ! 热力学系数(Tm,Tu),(Tl,Tm),(Tu,Tpinf),(Tlinf,Tl)
